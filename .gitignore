@@ -1,0 +1,6 @@
+work/
+*.upk
+*.dll
+__pycache__/
+target/
+tools/bin/
