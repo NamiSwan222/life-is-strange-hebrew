@@ -19,6 +19,10 @@
 "Episode04__Menus.INT|MAIN|EP4_ENDCREDITS6",
 "Episode04__Menus.INT|SP|E4_3C_ChloeRoom_David_Clue06_Step2_SP01",
 "Episode04__Menus.INT|SP|E4_3C_ChloeRoom_David_Clue07_Step2_SP01",
+"Episode04__Menus.INT|SP|E4_3C_ChloeRoom_David_Clue08_Step3_SP01",
+"Episode04__Menus.INT|SP|E4_3C_ChloeRoom_David_Clue09_Step2_SP01",
+"Episode04__Menus.INT|SP|E4_3C_ChloeRoom_David_Clue11_Step2_SP01",
+"Episode04__Menus.INT|SP|E4_3C_ChloeRoom_Nathan_Clue02_Step1_SP01",
 "Episode05__HUD.INT|Int|E3_5A_BrightEyes",
 "Episode05__HUD.INT|Int|E3_5A_Sparklehorse",
 "Episode05__Menus.INT|MAIN|EP5_ENDCREDITS0",
@@ -536,6 +540,11 @@
 "GFxUI.int|MISC|WHITELETTER",
 "HUD.INT|Dial|E1_3A_CampusA_CHBrooke_Phase01_006",
 "HUD.INT|Dial|E1_3A_CampusA_CHBrooke_Phase01_007",
-"HUD.INT|General|SMSPreviewFormat"
+"HUD.INT|General|SMSPreviewFormat",
+"Menus.INT|Summary|Format",
+"Sensen.INT|Chara|DJ",
+"Sensen.INT|Int|DVD",
+"Sensen.INT|Int|PosterTest",
+"TRC.INT|T&A|TitleName"
 ]
 }

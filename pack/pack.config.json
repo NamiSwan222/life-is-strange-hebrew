@@ -1,0 +1,488 @@
+{
+  "packId": "life-is-strange-he",
+  "gameId": "life-is-strange",
+  "version": "1.0.0",
+  "title": "Life is Strange – עברית",
+  "authors": [
+    "Tirgumim"
+  ],
+  "engine": "unreal3",
+  "requiresAccount": false,
+  "allowUnknownGameVersion": true,
+  "activation": {
+    "mode": "args",
+    "exe": "Binaries/Win32/LifeIsStrange.exe",
+    "args": [
+      "-tirgumim-he"
+    ],
+    "via": "steam"
+  },
+  "filesDir": "../work/pack/files",
+  "patches": [
+    {
+      "path": "LifeIsStrangeGame/PCConsoleFINALTOC.txt",
+      "patched": "../work/build/PCConsoleFINALTOC.txt",
+      "output": "Binaries/Win32/tirgumim/he/PCConsoleFINALTOC.txt"
+    },
+    {
+      "path": "LifeIsStrangeGame/CookedPCConsoleFinal/ExampleGame.upk",
+      "patched": "../work/build/ExampleGame.upk",
+      "output": "Binaries/Win32/tirgumim/he/ExampleGame.upk"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/CU_E1_1A.INT",
+      "patched": "../work/build/INT/CU_E1_1A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/CU_E1_1A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/CU_E1_2A.INT",
+      "patched": "../work/build/INT/CU_E1_2A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/CU_E1_2A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/CU_E1_3A.INT",
+      "patched": "../work/build/INT/CU_E1_3A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/CU_E1_3A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/CU_E1_3B.INT",
+      "patched": "../work/build/INT/CU_E1_3B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/CU_E1_3B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/CU_E1_3C.INT",
+      "patched": "../work/build/INT/CU_E1_3C.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/CU_E1_3C.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/CU_E1_3D.INT",
+      "patched": "../work/build/INT/CU_E1_3D.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/CU_E1_3D.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/CU_E1_4A.INT",
+      "patched": "../work/build/INT/CU_E1_4A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/CU_E1_4A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/CU_E1_5A.INT",
+      "patched": "../work/build/INT/CU_E1_5A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/CU_E1_5A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/CU_E1_5B.INT",
+      "patched": "../work/build/INT/CU_E1_5B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/CU_E1_5B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/CU_E1_6A.INT",
+      "patched": "../work/build/INT/CU_E1_6A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/CU_E1_6A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/CU_E1_6B.INT",
+      "patched": "../work/build/INT/CU_E1_6B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/CU_E1_6B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/CU_GEN_Max.INT",
+      "patched": "../work/build/INT/CU_GEN_Max.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/CU_GEN_Max.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode02__CU_E2_1A.INT",
+      "patched": "../work/build/INT/Episode02__CU_E2_1A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode02__CU_E2_1A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode02__CU_E2_1B.INT",
+      "patched": "../work/build/INT/Episode02__CU_E2_1B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode02__CU_E2_1B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode02__CU_E2_1C.INT",
+      "patched": "../work/build/INT/Episode02__CU_E2_1C.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode02__CU_E2_1C.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode02__CU_E2_2A.INT",
+      "patched": "../work/build/INT/Episode02__CU_E2_2A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode02__CU_E2_2A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode02__CU_E2_3A.INT",
+      "patched": "../work/build/INT/Episode02__CU_E2_3A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode02__CU_E2_3A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode02__CU_E2_3B.INT",
+      "patched": "../work/build/INT/Episode02__CU_E2_3B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode02__CU_E2_3B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode02__CU_E2_4A.INT",
+      "patched": "../work/build/INT/Episode02__CU_E2_4A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode02__CU_E2_4A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode02__CU_E2_4B.INT",
+      "patched": "../work/build/INT/Episode02__CU_E2_4B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode02__CU_E2_4B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode02__CU_E2_4C.INT",
+      "patched": "../work/build/INT/Episode02__CU_E2_4C.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode02__CU_E2_4C.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode02__CU_E2_5A.INT",
+      "patched": "../work/build/INT/Episode02__CU_E2_5A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode02__CU_E2_5A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode02__CU_E2_6A.INT",
+      "patched": "../work/build/INT/Episode02__CU_E2_6A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode02__CU_E2_6A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode02__HUD.INT",
+      "patched": "../work/build/INT/Episode02__HUD.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode02__HUD.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode02__Menus.INT",
+      "patched": "../work/build/INT/Episode02__Menus.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode02__Menus.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__CU_E3_1A.INT",
+      "patched": "../work/build/INT/Episode03__CU_E3_1A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__CU_E3_1A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__CU_E3_1B.INT",
+      "patched": "../work/build/INT/Episode03__CU_E3_1B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__CU_E3_1B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__CU_E3_1C.INT",
+      "patched": "../work/build/INT/Episode03__CU_E3_1C.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__CU_E3_1C.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__CU_E3_2A.INT",
+      "patched": "../work/build/INT/Episode03__CU_E3_2A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__CU_E3_2A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__CU_E3_3A.INT",
+      "patched": "../work/build/INT/Episode03__CU_E3_3A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__CU_E3_3A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__CU_E3_3B.INT",
+      "patched": "../work/build/INT/Episode03__CU_E3_3B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__CU_E3_3B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__CU_E3_5A.INT",
+      "patched": "../work/build/INT/Episode03__CU_E3_5A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__CU_E3_5A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__CU_E3_5B.INT",
+      "patched": "../work/build/INT/Episode03__CU_E3_5B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__CU_E3_5B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__CU_E3_6A.INT",
+      "patched": "../work/build/INT/Episode03__CU_E3_6A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__CU_E3_6A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__CU_E3_6B.INT",
+      "patched": "../work/build/INT/Episode03__CU_E3_6B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__CU_E3_6B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__CU_E3_7A.INT",
+      "patched": "../work/build/INT/Episode03__CU_E3_7A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__CU_E3_7A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__CU_E3_7B.INT",
+      "patched": "../work/build/INT/Episode03__CU_E3_7B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__CU_E3_7B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__CU_E3_7C.INT",
+      "patched": "../work/build/INT/Episode03__CU_E3_7C.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__CU_E3_7C.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__CU_E3_7D.INT",
+      "patched": "../work/build/INT/Episode03__CU_E3_7D.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__CU_E3_7D.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__CU_E3_8A.INT",
+      "patched": "../work/build/INT/Episode03__CU_E3_8A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__CU_E3_8A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__CU_E3_Previously.INT",
+      "patched": "../work/build/INT/Episode03__CU_E3_Previously.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__CU_E3_Previously.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__HUD.INT",
+      "patched": "../work/build/INT/Episode03__HUD.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__HUD.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode03__Menus.INT",
+      "patched": "../work/build/INT/Episode03__Menus.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode03__Menus.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_1A.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_1A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_1A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_2A.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_2A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_2A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_2B.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_2B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_2B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_2C.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_2C.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_2C.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_2D.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_2D.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_2D.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_3A.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_3A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_3A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_3B.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_3B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_3B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_3C.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_3C.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_3C.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_3E.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_3E.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_3E.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_4A.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_4A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_4A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_5A.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_5A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_5A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_5B.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_5B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_5B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_5C.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_5C.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_5C.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_6A.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_6A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_6A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_7A.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_7A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_7A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_8B.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_8B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_8B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_8C.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_8C.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_8C.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__CU_E4_9B.INT",
+      "patched": "../work/build/INT/Episode04__CU_E4_9B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__CU_E4_9B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__HUD.INT",
+      "patched": "../work/build/INT/Episode04__HUD.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__HUD.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode04__Menus.INT",
+      "patched": "../work/build/INT/Episode04__Menus.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode04__Menus.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_1A.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_1A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_1A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_1B.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_1B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_1B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_1C.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_1C.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_1C.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_2A.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_2A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_2A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_3A.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_3A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_3A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_3B.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_3B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_3B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_4A.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_4A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_4A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_5A.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_5A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_5A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_5C.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_5C.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_5C.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_5D.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_5D.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_5D.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_5E.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_5E.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_5E.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_6A.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_6A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_6A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_7A.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_7A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_7A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_7B.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_7B.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_7B.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_7C.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_7C.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_7C.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_7Z.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_7Z.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_7Z.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__CU_E5_9A.INT",
+      "patched": "../work/build/INT/Episode05__CU_E5_9A.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__CU_E5_9A.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__HUD.INT",
+      "patched": "../work/build/INT/Episode05__HUD.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__HUD.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__Menus.INT",
+      "patched": "../work/build/INT/Episode05__Menus.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__Menus.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Episode05__Sensen.INT",
+      "patched": "../work/build/INT/Episode05__Sensen.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Episode05__Sensen.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Extra01__Menus.INT",
+      "patched": "../work/build/INT/Extra01__Menus.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Extra01__Menus.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/GFxUI.int",
+      "patched": "../work/build/INT/GFxUI.int",
+      "output": "Binaries/Win32/tirgumim/he/INT/GFxUI.int"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/HUD.INT",
+      "patched": "../work/build/INT/HUD.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/HUD.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Menus.INT",
+      "patched": "../work/build/INT/Menus.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Menus.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/None.INT",
+      "patched": "../work/build/INT/None.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/None.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Pc.INT",
+      "patched": "../work/build/INT/Pc.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Pc.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/Sensen.INT",
+      "patched": "../work/build/INT/Sensen.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/Sensen.INT"
+    },
+    {
+      "path": "LifeIsStrangeGame/Localization/INT/TRC.INT",
+      "patched": "../work/build/INT/TRC.INT",
+      "output": "Binaries/Win32/tirgumim/he/INT/TRC.INT"
+    }
+  ]
+}

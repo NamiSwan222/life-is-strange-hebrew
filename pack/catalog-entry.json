@@ -1,0 +1,15 @@
+{
+  "id": "life-is-strange",
+  "name": "Life is Strange",
+  "nameHe": "החיים מוזרים (Life is Strange)",
+  "engine": "unreal3",
+  "aboutHe": "תרגום מלא לעברית של כל חמשת הפרקים: כתוביות, בחירות בשיחות, הודעות SMS, היומן של מקס, מכתבים ומסמכים, משימות, תפריטים, הגדרות, הדרכות, הישגים ותפקידים בקרדיטים, עם אותיות עבריות בגופני המשחק וכתיבה מימין לשמאל. העברית פעילה רק כשמפעילים את המשחק מהמשגר; הפעלה מ-Steam נשארת באנגלית.",
+  "detect": {
+    "steamAppId": "319630",
+    "epicAppName": null,
+    "markerFile": "Binaries/Win32/LifeIsStrange.exe",
+    "processNames": ["LifeIsStrange.exe"]
+  },
+  "pack": { "tag": "life-is-strange-*", "asset": "life-is-strange-he-*.zip" },
+  "requires": []
+}

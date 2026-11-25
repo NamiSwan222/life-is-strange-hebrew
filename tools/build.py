@@ -2,12 +2,14 @@
 
     python tools/build.py [--allow-missing] [--game "<install>"]
 
-Writes work/pack/files/Binaries/Win32/:
+Writes work/pack/files/Binaries/Win32/ (shipped as is):
   XINPUT1_3.dll                      launcher-only proxy (tools/proxy, build.cmd)
   tirgumim/he/redirect.cfg           game path -> Hebrew file
-  tirgumim/he/INT/<file>             Localization/INT files with Hebrew in visual order (UTF-16, same keys)
-  tirgumim/he/ExampleGame.upk        UI package: font movie fonts_en with Hebrew glyphs (see below)
-  tirgumim/he/PCConsoleFINALTOC.txt  the file-size TOC with the new sizes
+and work/build/ (shipped as binary patches of the player's own files, see pack/pack.config.json, whose
+"patches" list this script writes; the launcher writes the outputs to Binaries/Win32/tirgumim/he/):
+  INT/<file>             Localization/INT files with Hebrew in visual order (UTF-16, same keys)
+  ExampleGame.upk        UI package: font movie fonts_en with Hebrew glyphs (see below)
+  PCConsoleFINALTOC.txt  the file-size TOC with the new sizes
 ExampleGame.upk stays LZO-compressed: chunk 0 (name/import/export tables, fonts_en's entry repointed) and
 the new fonts_en export are appended as stored-literal LZO chunks; the other chunks are the original bytes.
 """
@@ -186,17 +188,20 @@ def main():
         sys.exit('coverage is not 100%: not building')
     he = json.load(open(os.path.join(ROOT, 'translation', 'he', 'strings.json'), encoding='utf-8'))
     pack = os.path.join(WORK, 'pack')
+    build = os.path.join(WORK, 'build')
     shutil.rmtree(pack, ignore_errors=True)
+    shutil.rmtree(build, ignore_errors=True)
     win = os.path.join(pack, 'files', 'Binaries', 'Win32')
     data = os.path.join(win, 'tirgumim', 'he')
-    os.makedirs(os.path.join(data, 'INT'))
-    ints = build_ints(a.game, he, os.path.join(data, 'INT'))
+    os.makedirs(data)
+    os.makedirs(os.path.join(build, 'INT'))
+    ints = build_ints(a.game, he, os.path.join(build, 'INT'))
     print(len(ints), 'INT files')
     chars = set()
     for b in ints.values():
         chars |= set(b.decode('utf-16'))
     pkg = build_package(os.path.join(a.game, UPK), chars)
-    open(os.path.join(data, 'ExampleGame.upk'), 'wb').write(pkg)
+    open(os.path.join(build, 'ExampleGame.upk'), 'wb').write(pkg)
     print('ExampleGame.upk', len(pkg))
     # TOC: "<size> 0 ..\<path> 0" lines; new sizes for the files we replace
     sizes = {('..\\' + UPK).lower(): len(pkg)}
@@ -212,7 +217,7 @@ def main():
             n += 1
             line = ' '.join(parts) + ('\r' if line.endswith('\r') else '')
         toc_lines.append(line)
-    open(os.path.join(data, 'PCConsoleFINALTOC.txt'), 'wb').write('\n'.join(toc_lines).encode('latin-1'))
+    open(os.path.join(build, 'PCConsoleFINALTOC.txt'), 'wb').write('\n'.join(toc_lines).encode('latin-1'))
     print('TOC entries updated', n, 'of', len(sizes))
     with open(os.path.join(data, 'redirect.cfg'), 'w', encoding='utf-8', newline='\n') as f:
         f.write('TIRGUMIM-REDIRECT 1\n')
@@ -221,6 +226,20 @@ def main():
         for name in sorted(ints):
             f.write(f'{LOC}\\{name}=INT\\{name}\n')
     shutil.copy(os.path.join(WORK, 'files', 'XINPUT1_3.dll'), os.path.join(win, 'XINPUT1_3.dll'))
+    # pack.config.json patches: each built file is a patch of the game's own file
+    cfg_path = os.path.join(ROOT, 'pack', 'pack.config.json')
+    cfg = json.load(open(cfg_path, encoding='utf-8'))
+    out = 'Binaries/Win32/tirgumim/he/'
+    slash = lambda s: s.replace('\\', '/')  # noqa: E731
+    patches = [{'path': slash(TOC), 'patched': '../work/build/PCConsoleFINALTOC.txt', 'output': out + 'PCConsoleFINALTOC.txt'},
+               {'path': slash(UPK), 'patched': '../work/build/ExampleGame.upk', 'output': out + 'ExampleGame.upk'}]
+    for name in sorted(ints):
+        patches.append({'path': slash(LOC + '/' + name), 'patched': f'../work/build/INT/{name}', 'output': out + 'INT/' + name})
+    cfg['patches'] = patches
+    with open(cfg_path, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(cfg, f, ensure_ascii=False, indent=2)
+        f.write('\n')
+    print(len(patches), 'patches in pack.config.json')
 
 
 if __name__ == '__main__':
