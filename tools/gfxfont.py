@@ -91,7 +91,8 @@ class W:
         for v in (cx, cy, ax, ay):
             assert -(1 << 12) <= v < (1 << 12), v
         self.u8((cx << 4) | 12); self.u8(cx >> 4); self.u8(((cx >> 12) & 1) | (cy << 1)); self.u8(((cy >> 7) & 0x3f) | (ax << 6))
-        self.u8(ax >> 2); self.u8(((ax >> 10) & 3) | (ay << 3)); self.u8(ay >> 5)
+        # bits after the 4-bit type: cx 0-12, cy 13-25, ax 26-38, ay 39-51 (ax bits 10-12 share a byte with ay)
+        self.u8(ax >> 2); self.u8(((ax >> 10) & 7) | (ay << 3)); self.u8(ay >> 5)
 
 
 def parse_font(d, p):

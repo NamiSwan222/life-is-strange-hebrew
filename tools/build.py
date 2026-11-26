@@ -37,16 +37,34 @@ def section_of(id_):
     return id_.split('|')[1]
 
 
-def build_ints(game, he, out_dir):
-    """Rewrite each INT file that has Hebrew: same lines, values replaced. Returns {name: bytes}."""
+def build_ints(game, he, out_dir, keep=()):
+    """Rewrite each INT file that has Hebrew: same lines, values replaced. Returns {name: bytes}.
+
+    Lines of ids in `keep` stay byte-exact. A key that appears more than once in a section (GFxUI.int
+    [FontLib] lists FontLib=SN_Font_EN.fonts_en and FontLib=SN_Font_JPN.fonts_jpn) has a single id, so its
+    lines are never rewritten: writing the one value to both lines dropped fonts_en, the font library with
+    the Hebrew glyphs (boxes instead of letters, then a fatal error on the menus)."""
+    keep = set(keep)
     by_file = {}
     for k, v in he.items():
+        if k in keep:
+            continue
         f, sec, key = k.split('|', 2)
         by_file.setdefault(f, {})[(sec, key)] = v
     outs = {}
     for f, items in by_file.items():
         src = os.path.join(game, LOC, f)
         text = open(src, encoding='utf-16').read()
+        seen, dup, s = set(), set(), ''
+        for line in text.split('\n'):
+            body = line.rstrip('\r')
+            if body.startswith('['):
+                s = body.strip()[1:-1]
+            elif upk_line(body):
+                k = (s, upk_line(body)[0])
+                (dup if k in seen else seen).add(k)
+        for k in sorted(dup & set(items)):
+            print(f'  {f}: [{k[0]}] {k[1]} appears more than once: left as is')
         sec = ''
         lines = []
         for line in text.split('\n'):
@@ -57,7 +75,7 @@ def build_ints(game, he, out_dir):
                 m = upk_line(body)
                 if m:
                     key, val = m
-                    h = items.get((sec, key))
+                    h = items.get((sec, key)) if (sec, key) not in dup else None
                     if h is not None:
                         q = len(val) >= 2 and val.startswith('"') and val.endswith('"')
                         w = WIDTH.get(sec.split(' ')[0], 0)
@@ -195,7 +213,8 @@ def main():
     data = os.path.join(win, 'tirgumim', 'he')
     os.makedirs(data)
     os.makedirs(os.path.join(build, 'INT'))
-    ints = build_ints(a.game, he, os.path.join(build, 'INT'))
+    keep = json.load(open(os.path.join(ROOT, 'translation', 'keep.json'), encoding='utf-8'))['ids']
+    ints = build_ints(a.game, he, os.path.join(build, 'INT'), keep)
     print(len(ints), 'INT files')
     chars = set()
     for b in ints.values():

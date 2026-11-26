@@ -17,3 +17,14 @@
   append the new movie data to a copy of ExampleGame.upk and repoint that export's SerialOffset/Size in the
   export table (nothing else moves). Activation: proxy redirecting ExampleGame.upk and Localization/INT/*.INT
   to tirgumim\he copies (simpler than -LANGUAGE=HEB, which UE3 may validate against a known-language list).
+
+# 2026-11-26: fatal error on start with -tirgumim-he (fixed)
+- GFxUI.int [FontLib] has two `FontLib=` lines (SN_Font_EN.fonts_en, SN_Font_JPN.fonts_jpn) but one string id, so
+  build.py wrote fonts_jpn to both: fonts_en (the library with our Hebrew glyphs) was never loaded -> boxes, and a
+  fatal error later. build.py now leaves kept ids and repeated keys byte-exact (GFxUI.int is no longer patched).
+- With fonts_en loaded, the Hebrew glyphs crashed Scaleform on the first Hebrew screen (fatal error ~20 s in,
+  deep recursive stack): gfxfont.py's Edge_C13 writer masked ax bits 10-12 with `& 3`, dropping the sign bit, so
+  every negative curve x jumped by +4096 (streaks, then the crash). Fixed to `& 7`.
+- Test without disturbing other windows: `steam -applaunch 319630 -tirgumim-he -windowed -ResX=1280 -ResY=720`,
+  capture the 'Life Is Strange' window with PrintWindow. The game only renders while it is the foreground window.
+  The game draws its own cursor: SetCursorPos clicks do not reach menu items (any-key on the title works).

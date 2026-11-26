@@ -450,11 +450,6 @@
       "output": "Binaries/Win32/tirgumim/he/INT/Extra01__Menus.INT"
     },
     {
-      "path": "LifeIsStrangeGame/Localization/INT/GFxUI.int",
-      "patched": "../work/build/INT/GFxUI.int",
-      "output": "Binaries/Win32/tirgumim/he/INT/GFxUI.int"
-    },
-    {
       "path": "LifeIsStrangeGame/Localization/INT/HUD.INT",
       "patched": "../work/build/INT/HUD.INT",
       "output": "Binaries/Win32/tirgumim/he/INT/HUD.INT"
