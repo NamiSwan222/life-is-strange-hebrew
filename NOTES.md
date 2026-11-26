@@ -28,3 +28,12 @@
 - Test without disturbing other windows: `steam -applaunch 319630 -tirgumim-he -windowed -ResX=1280 -ResY=720`,
   capture the 'Life Is Strange' window with PrintWindow. The game only renders while it is the foreground window.
   The game draws its own cursor: SetCursorPos clicks do not reach menu items (any-key on the title works).
+
+# 2026-11-26: runtime arguments and font metrics
+- Format strings use `#1`, `#2` (EPISODEFORMAT "Episode #1:&nbsp;#2", PAGENUMBER, ReceivedSMS...). rtl.py now treats
+  them as atomic right-to-left units ("#1/#2" stays one LTR token), so the substituted line reads correctly.
+- Menus.INT [Main] Date ("Date:") is drawn directly before the save date with no space; with no bidi the label
+  always ends up on the far left. Its Hebrew is a single space (keep.json "blank"): the slot shows only the date.
+  A literal \n in that label is ignored (single-line field). Completion: has the same shape; not seen on screen yet.
+- Dudu Calligraphy's Hebrew (Amatic SC, condensed) is 1.08x taller and 1.45x wider (build.py FONT_TUNE).
+- Escape (keybd_event) does not leave the save-slot screen in a windowed test run.

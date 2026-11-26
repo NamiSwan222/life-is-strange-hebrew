@@ -580,5 +580,9 @@
 "Sensen.INT|Int|DVD",
 "Sensen.INT|Int|PosterTest",
 "TRC.INT|T&A|TitleName"
-]
+],
+"blank": [
+"Menus.INT|Main|Date"
+],
+"blank_note": "Labels the game puts directly before a runtime value (no bidi in Scaleform, so a Hebrew label always lands on the far left and is read after the value). Their Hebrew is a single space: the save slot shows only the date, which reads correctly. Coverage accepts a blank value only for these ids."
 }

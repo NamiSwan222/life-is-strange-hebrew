@@ -31,6 +31,9 @@ WIDTH = {'Cues': 0}
 # Hebrew source font for each Scaleform font in fonts_en
 FONT_SOURCE = {'Dudu Calligraphy': 'AmaticSC-Bold.ttf', 'HelvetiHand': 'PlaypenSansHebrew-static.ttf',
                'HelvetiHandItalic': 'PlaypenSansHebrew-static.ttf', 'Roboto': 'Rubik-static.ttf'}
+# (height, width) factors on top of the cap-height match. Amatic SC is condensed: next to Dudu Calligraphy's
+# wide Latin and its 110-unit space its letters looked small and the word gaps wide.
+FONT_TUNE = {'Dudu Calligraphy': (1.08, 1.45)}
 
 
 def section_of(id_):
@@ -137,7 +140,8 @@ def build_font(gfx, chars):
             gs[tt.getBestCmap()[ord('H')]].draw(bp)
             scale_to = cap / bp.bounds[3] * tt['head'].unitsPerEm
             missing = {ord(c) for c in chars} - {x[0] for x in f['info']}
-            added = gfxfont.add_glyphs(f, src, missing, scale_to=scale_to)
+            hs, ws = FONT_TUNE.get(f['name'], (1.0, 1.0))
+            added = gfxfont.add_glyphs(f, src, missing, scale_to=scale_to * hs, xscale=ws)
             print(f"  {f['name']}: +{len(added)} glyphs from {FONT_SOURCE[f['name']]}")
         t[1] = gfxfont.write_tag(fid, fonts)
     return swf.write(head, tags)

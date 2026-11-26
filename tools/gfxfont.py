@@ -168,7 +168,7 @@ def encode_glyph(contours):
     return bytes(w.b)
 
 
-def ttf_contours(glyf_set, name, scale):
+def ttf_contours(glyf_set, name, scale, xscale=1.0):
     """Quadratic outline of a TrueType glyph as encode_glyph contours (scaled, y flipped)."""
     from fontTools.pens.recordingPen import RecordingPen
     from fontTools.pens.qu2cuPen import Qu2CuPen  # noqa: F401 (not used; TT outlines are already quadratic)
@@ -178,7 +178,7 @@ def ttf_contours(glyf_set, name, scale):
     pos = (0, 0)
 
     def P(pt):
-        return round(pt[0] * scale), round(-pt[1] * scale)
+        return round(pt[0] * scale * xscale), round(-pt[1] * scale)
 
     for op, args in pen.value:
         if op == 'moveTo':
@@ -205,8 +205,9 @@ def ttf_contours(glyf_set, name, scale):
     return [c for c in conts if c[2]]
 
 
-def add_glyphs(f, ttf_path, codes, scale_to=None):
-    """Add codes (missing ones only) from a TrueType font to FontType f, scaled to f's nominal size."""
+def add_glyphs(f, ttf_path, codes, scale_to=None, xscale=1.0):
+    """Add codes (missing ones only) from a TrueType font to FontType f, scaled to f's nominal size
+    (`scale_to` = em size in font units; `xscale` widens the outlines and advances)."""
     from fontTools.ttLib import TTFont
     tt = TTFont(ttf_path)
     cmap = tt.getBestCmap()
@@ -222,8 +223,8 @@ def add_glyphs(f, ttf_path, codes, scale_to=None):
         if code in have or code not in cmap:
             continue
         name = cmap[code]
-        data = encode_glyph(ttf_contours(gs, name, scale))
-        info.append((code, round(tt['hmtx'][name][0] * scale), header_len + len(blob)))
+        data = encode_glyph(ttf_contours(gs, name, scale, xscale))
+        info.append((code, round(tt['hmtx'][name][0] * scale * xscale), header_len + len(blob)))
         blob += data
         added.append(code)
     info.sort(key=lambda t: t[0])

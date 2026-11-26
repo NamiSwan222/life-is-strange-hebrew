@@ -22,7 +22,9 @@ def main():
     p = os.path.join(ROOT, 'translation', 'he', 'strings.json')
     he = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
     kp = os.path.join(ROOT, 'translation', 'keep.json')
-    keep = set(json.load(open(kp, encoding='utf-8')).get('ids', [])) if os.path.exists(kp) else set()
+    kj = json.load(open(kp, encoding='utf-8')) if os.path.exists(kp) else {}
+    keep = set(kj.get('ids', []))
+    blank = set(kj.get('blank', []))  # labels whose Hebrew is deliberately a space (see blank_note)
     done, missing, broken = 0, [], []
     seen = set()
     for r in en:
@@ -38,7 +40,9 @@ def main():
                 missing.append(r['id'])
             continue
         why = None
-        if marks(src) != marks(h):
+        if r['id'] in blank:
+            why = None if not h.strip() else 'blank id with text'
+        elif marks(src) != marks(h):
             why = f'markup {marks(src)} != {marks(h)}'
         elif collections.Counter(CODE.findall(src)) != collections.Counter(CODE.findall(h)) and r['id'] not in keep:
             why = 'codes differ'

@@ -8,19 +8,28 @@
 * Each line: Hebrew and neutral runs are reversed with mirrored brackets; Latin words, numbers and the
   game codes (`[X]`, `[action_interact]`, `<IMG ...>`, `&nbsp;`, `&#91;`/`&#93;`) stay left-to-right and
   atomic. Lines without Hebrew letters are returned unchanged.
+* Runtime arguments `#1`, `#2`... (the game substitutes episode numbers, names, Hebrew titles that are
+  already in visual order) are atomic and take part in the right-to-left order: they never join a
+  left-to-right run, so "פרק #1:&nbsp;#2" becomes "#2&nbsp;:#1 קרפ" and reads "פרק 5: מקוטבים" on screen.
+  Arguments joined only by Latin punctuation ("#1/#2") stay one left-to-right token.
 """
 import re
 
 HEB = re.compile(r'[֐-׿יִ-ﭏ]')
-TOKEN = re.compile(r'<[^>]*>|&nbsp;|&#9[13];|\[[A-Za-z0-9_]+\]|[A-Za-z0-9À-ɏ@#$%]+(?:[.,:\'’/_\-+]+[A-Za-z0-9À-ɏ%]+)*'
+TOKEN = re.compile(r'<[^>]*>|&nbsp;|&#9[13];|\[[A-Za-z0-9_]+\]|[A-Za-z0-9À-ɏ@#$%]+(?:[.,:\'’/_\-+]+[A-Za-z0-9À-ɏ%#]+)*'
                    r'|[֐-׿יִ-ﭏ]+(?:["\'׳״][֐-׿]+)*[\'׳]?|\s+|.', re.S)
 MIRROR = {'(': ')', ')': '(', '[': ']', ']': '[', '{': '}', '}': '{', '<': '>', '>': '<', '«': '»', '»': '«',
           '&#91;': '&#93;', '&#93;': '&#91;'}
 
 
+PLACEHOLDER = re.compile(r'#\d+')
+
+
 def kind(t):
     if HEB.search(t):
         return 'R'
+    if PLACEHOLDER.fullmatch(t):
+        return 'P'
     if t.isspace():
         return 'S'
     if t.startswith('<') and t.endswith('>') or t == '&nbsp;' or (t.startswith('[') and t.endswith(']') and len(t) > 2):
@@ -42,7 +51,7 @@ def visual_line(line):
         if k == 'L':
             j = i + 1
             last_l = i
-            while j < len(toks) and toks[j][1] != 'R':
+            while j < len(toks) and toks[j][1] not in 'RP':
                 if toks[j][1] == 'L':
                     last_l = j
                 j += 1
@@ -57,7 +66,9 @@ def visual_line(line):
             out.append(''.join(ts))
         else:
             t = ts[0]
-            if t in MIRROR:
+            if PLACEHOLDER.fullmatch(t):
+                out.append(t)
+            elif t in MIRROR:
                 out.append(MIRROR[t])
             elif len(t) > 1 and not t.isspace():
                 out.append(t[::-1])
